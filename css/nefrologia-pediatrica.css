@@ -1,0 +1,59 @@
+/* Nefrología pediátrica · formato de tarjetas tipo TEP */
+.renal-page{max-width:1120px}
+.renal-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 22px}
+.renal-tab{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:11px 19px;font:inherit;font-weight:650;cursor:pointer;transition:.18s}
+.renal-tab:hover{border-color:var(--accent);transform:translateY(-1px)}
+.renal-tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.renal-panel{display:none;animation:renalIn .22s ease}
+.renal-panel.active{display:block}
+@keyframes renalIn{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.renal-alert{display:flex;gap:15px;align-items:flex-start;padding:17px 20px;margin:16px 0 24px;border:1px solid rgba(230,105,105,.38);border-radius:19px;background:rgba(190,75,75,.14)}
+.renal-alert .alert-icon{font-size:21px;line-height:1.3}
+.renal-alert strong{display:block;color:#f07878;font-size:14px;letter-spacing:.025em}
+.renal-alert p{margin:7px 0 0;line-height:1.55;color:var(--text)}
+.renal-alert-info{background:rgba(73,145,205,.12);border-color:rgba(73,145,205,.35)}
+.renal-alert-info strong{color:#79b9ed}
+.renal-section-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:34px 0 16px}
+.renal-section-heading .eyebrow{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:750}
+.renal-section-heading h2{margin:5px 0 0;font-size:25px}
+.renal-section-heading>p{max-width:360px;margin:0;color:var(--muted);font-size:13px;text-align:right}
+.renal-definition{padding:20px 22px;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.renal-definition>span,.renal-cause>span,.renal-fact>span{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.renal-definition p{margin:0;line-height:1.65}
+.renal-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:13px 0}
+.renal-fact{padding:17px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.renal-fact strong{display:block;font-size:17px;line-height:1.3}
+.renal-fact small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:6px}
+.renal-cause{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;margin:13px 0 26px;border-radius:14px;background:rgba(54,164,125,.12);border:1px solid rgba(54,164,125,.3)}
+.renal-cause>span{margin:0;color:#69c99f}
+.renal-cause strong{font-size:14px}
+.renal-study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.renal-study{padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.renal-study b,.renal-study span{display:block}
+.renal-study b{font-size:13px;margin-bottom:5px}
+.renal-study span{font-size:12px;color:var(--muted);line-height:1.5}
+.renal-dx-title{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--muted);margin:22px 0 9px}
+.renal-criteria{border:1px solid var(--border);border-radius:15px;overflow:hidden;background:var(--surface)}
+.renal-criteria>div{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px}
+.renal-criteria>div:last-child{border-bottom:0}
+.renal-criteria strong{color:#f0b85f;text-align:right}
+.renal-treatment-list{border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden}
+.renal-treatment-step{display:grid;grid-template-columns:38px 1fr;gap:13px;padding:19px 20px;border-bottom:1px solid var(--border)}
+.renal-treatment-step:last-child{border-bottom:0}
+.step-number{width:32px;height:32px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.renal-treatment-step h3{margin:3px 0 8px;font-size:16px}
+.renal-treatment-step p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.renal-dose{margin:10px 0;padding:12px 14px;border-radius:12px;background:rgba(69,142,202,.1);border:1px solid rgba(69,142,202,.25)}
+.renal-dose span{display:block;font-size:10px;letter-spacing:.08em;font-weight:800;color:#79b9ed;margin-bottom:5px}
+.renal-dose strong{display:block;font-size:14px;color:var(--text)}
+.renal-dose small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.5}
+.renal-situation,.renal-complication{padding:11px 13px;margin-top:9px;border-radius:11px;background:var(--surface-2)}
+.renal-situation>b,.renal-complication>b{display:block;font-size:13px;margin-bottom:5px}
+.renal-complication{border-left:3px solid #d69a4b}
+.renal-source-note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 2px}
+.renal-placeholder{min-height:260px;border:1px dashed var(--border);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:var(--surface)}
+.renal-placeholder>span{width:38px;height:38px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--muted);margin-bottom:12px}
+.renal-placeholder h2{margin:0 0 8px}
+.renal-placeholder p{max-width:470px;color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+@media(max-width:850px){.renal-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.renal-study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.renal-tab{flex:1 1 100%;text-align:left}.renal-section-heading{display:block}.renal-section-heading>p{text-align:left;margin-top:7px}.renal-facts,.renal-study-grid{grid-template-columns:1fr 1fr}.renal-cause{align-items:flex-start;flex-direction:column;gap:6px}.renal-treatment-step{padding:15px 12px;grid-template-columns:32px 1fr}.renal-alert{padding:14px}.renal-fact{padding:13px}.renal-fact strong{font-size:15px}}
