@@ -117,7 +117,7 @@
 
   let nav = '';
   for (const group of groups) {
-    nav += '<p class="nav-label">' + group.label + '</p>';
+    nav += '<section class="sidebar-group"><p class="nav-label">' + group.label + '</p>';
     for (const item of group.items) {
       if (item.type === 'link') {
         const active = isActive(item.path);
@@ -134,14 +134,56 @@
         nav += '</details>';
       }
     }
+    nav += '</section>';
   }
 
   sidebar.innerHTML =
-    '<div class="sidebar-brand">CATEDRA <span>51</span></div>' +
-    '<nav aria-label="Sistemas">' + nav + '</nav>' +
+    '<div class="sidebar-header">' +
+      '<div class="sidebar-identity"><div class="sidebar-mark">✚</div><div><div class="sidebar-brand">CATEDRA <span>51</span></div><div class="sidebar-subtitle">Asistente de estudio</div></div></div>' +
+      '<div class="sidebar-theme-slot"></div>' +
+    '</div>' +
+    '<label class="sidebar-search"><span>⌕</span><input type="search" id="sidebarSearch" placeholder="Buscar tema..." autocomplete="off" aria-label="Buscar tema"></label>' +
+    '<nav class="sidebar-nav" aria-label="Temas">' + nav + '</nav>' +
     '<div class="sidebar-bottom">' +
       '<a href="' + link('pages/graficos.html') + '">📊 Gráficos y algoritmos</a>' +
       '<a href="' + link('pages/encuestas.html') + '">📋 Encuestas</a>' +
       '<a href="' + link('pages/acerca.html') + '">ℹ️ Acerca de CATEDRA 51</a>' +
     '</div>';
+
+  const themeButton = document.getElementById('themeToggle');
+  const themeSlot = sidebar.querySelector('.sidebar-theme-slot');
+  if (themeButton && themeSlot) themeSlot.appendChild(themeButton);
+
+  const search = sidebar.querySelector('#sidebarSearch');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLocaleLowerCase('es');
+    sidebar.querySelectorAll('.sidebar-group').forEach(section => {
+      let visibleItems = 0;
+      section.querySelectorAll(':scope > a, :scope > details').forEach(item => {
+        const directMatch = item.textContent.toLocaleLowerCase('es').includes(query);
+        if (item.tagName === 'DETAILS') {
+          let matches = 0;
+          item.querySelectorAll('a').forEach(anchor => {
+            const show = !query || anchor.textContent.toLocaleLowerCase('es').includes(query) ||
+              item.querySelector('summary').textContent.toLocaleLowerCase('es').includes(query);
+            anchor.hidden = !show;
+            if (show) matches++;
+          });
+          item.hidden = !!query && !directMatch && matches === 0;
+          if (query && matches) item.open = true;
+        } else {
+          item.hidden = !!query && !directMatch;
+        }
+        if (!item.hidden) visibleItems++;
+      });
+      section.hidden = !!query && visibleItems === 0;
+    });
+  });
+
+  sidebar.querySelectorAll('a').forEach(anchor => {
+    anchor.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    });
+  });
 })();
