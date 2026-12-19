@@ -5,7 +5,7 @@
   const scriptUrl = document.currentScript.src;
   const root = new URL('../', scriptUrl);
   const link = (path) => new URL(path, root).href;
-  const currentPath = window.location.pathname.replace(/\\/$/, '/');
+  const currentPath = window.location.pathname;
   const currentHash = window.location.hash;
 
   const groups = [
