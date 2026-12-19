@@ -112,8 +112,9 @@
 
   const isActive = (path) => {
     const target = new URL(path, root);
-    return target.pathname === currentPath &&
-      (!target.hash || target.hash === currentHash);
+    if (target.pathname !== currentPath) return false;
+    if (!target.hash) return true;
+    return currentHash ? target.hash === currentHash : target.hash === '#nefrotico';
   };
 
   let nav = '';
