@@ -105,3 +105,68 @@
 .renal-source-note{font-size:9px;margin:8px 1px}
 @media(max-width:900px){.renal-overview-grid{grid-template-columns:1fr}.renal-treatment-list{grid-template-columns:1fr}.renal-treatment-step:nth-child(odd){border-right:0}.renal-treatment-step:last-child{grid-column:auto}}
 @media(max-width:560px){.renal-tab{flex:1 1 auto;text-align:center;font-size:12px;padding:9px 10px}.renal-section-heading{display:block}.renal-section-heading>p{text-align:left;margin-top:3px}.renal-facts,.renal-study-grid{grid-template-columns:1fr 1fr}.renal-treatment-step{padding:10px}.renal-alert{padding:10px 11px}}
+
+
+/* Escritorio: síndrome nefrótico en formato de lectura vertical/listado.
+   Se limita a pantallas grandes para conservar intacta la presentación móvil. */
+@media (min-width: 901px) {
+  #nefrotico .renal-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  #nefrotico .renal-facts,
+  #nefrotico .renal-study-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #nefrotico .renal-fact,
+  #nefrotico .renal-study {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 13px 17px;
+    border-radius: 11px;
+  }
+
+  #nefrotico .renal-fact > span {
+    flex: 0 0 220px;
+    margin: 0;
+  }
+
+  #nefrotico .renal-fact strong,
+  #nefrotico .renal-fact small {
+    text-align: right;
+  }
+
+  #nefrotico .renal-fact small {
+    margin-left: auto;
+  }
+
+  #nefrotico .renal-study b {
+    flex: 0 0 220px;
+    margin: 0;
+  }
+
+  #nefrotico .renal-study span {
+    flex: 1;
+    text-align: right;
+  }
+
+  #nefrotico .renal-treatment-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #nefrotico .renal-treatment-step,
+  #nefrotico .renal-treatment-step:nth-child(odd) {
+    grid-template-columns: 38px minmax(0, 1fr);
+    border-right: 0;
+  }
+
+  #nefrotico .renal-treatment-step:last-child {
+    grid-column: auto;
+  }
+}
