@@ -107,63 +107,97 @@
 @media(max-width:560px){.renal-tab{flex:1 1 auto;text-align:center;font-size:12px;padding:9px 10px}.renal-section-heading{display:block}.renal-section-heading>p{text-align:left;margin-top:3px}.renal-facts,.renal-study-grid{grid-template-columns:1fr 1fr}.renal-treatment-step{padding:10px}.renal-alert{padding:10px 11px}}
 
 
-/* Escritorio: síndrome nefrótico en formato de lectura vertical/listado.
-   Se limita a pantallas grandes para conservar intacta la presentación móvil. */
+/* Escritorio: lectura compacta, centrada en un ancho cómodo.
+   Mantiene el orden vertical sin estirar las tarjetas por toda la pantalla. */
 @media (min-width: 901px) {
+  .renal-page {
+    max-width: 1000px;
+  }
+
+  #nefrotico {
+    max-width: 960px;
+  }
+
   #nefrotico .renal-overview-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: 12px;
+  }
+
+  #nefrotico .renal-section-heading {
+    margin-top: 18px;
+    margin-bottom: 9px;
   }
 
   #nefrotico .renal-facts,
   #nefrotico .renal-study-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: 6px;
   }
 
-  #nefrotico .renal-fact,
-  #nefrotico .renal-study {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 22px;
-    padding: 13px 17px;
-    border-radius: 11px;
+  #nefrotico .renal-fact {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 16px;
+    padding: 9px 12px;
+    border-radius: 10px;
   }
 
   #nefrotico .renal-fact > span {
-    flex: 0 0 220px;
+    grid-row: 1 / span 2;
     margin: 0;
   }
 
-  #nefrotico .renal-fact strong,
-  #nefrotico .renal-fact small {
-    text-align: right;
+  #nefrotico .renal-fact strong {
+    font-size: 12px;
   }
 
   #nefrotico .renal-fact small {
-    margin-left: auto;
+    margin: 1px 0 0;
+    font-size: 10px;
+  }
+
+  #nefrotico .renal-study {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
   }
 
   #nefrotico .renal-study b {
-    flex: 0 0 220px;
     margin: 0;
-  }
-
-  #nefrotico .renal-study span {
-    flex: 1;
-    text-align: right;
   }
 
   #nefrotico .renal-treatment-list {
     display: flex;
     flex-direction: column;
+    border-radius: 13px;
   }
 
   #nefrotico .renal-treatment-step,
   #nefrotico .renal-treatment-step:nth-child(odd) {
-    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 14px;
     border-right: 0;
+  }
+
+  #nefrotico .renal-treatment-step h3 {
+    font-size: 13px;
+    margin: 1px 0 5px;
+  }
+
+  #nefrotico .renal-treatment-step p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  #nefrotico .step-number {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
   }
 
   #nefrotico .renal-treatment-step:last-child {
