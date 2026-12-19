@@ -223,3 +223,92 @@ main.home .topic-hero h1{margin-top:12px}
 
 /* Buscador y tabla de antibióticos pediátricos */
 .pharm-search{display:grid;gap:8px;max-width:620px;margin:0 0 28px}.pharm-search>label{font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--muted)}.pharm-search-row{display:flex;gap:9px}.pharm-search-row input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}.pharm-search-row input:focus{outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent);border-color:var(--accent)}.pharm-search-row button{padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:700 13px "DM Sans",sans-serif;cursor:pointer}.pharm-search>p{margin:0;color:var(--muted);font-size:12px}.pharm-table-wide{min-width:1180px}.pharm-table-wide td:first-child{min-width:155px;color:var(--text);font-weight:700}.pharm-table-wide td{min-width:190px}.pharm-table-wide tr[hidden]{display:none}.pharm-table-wide tr.pharm-highlight td{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)}.pharm-section{scroll-margin-top:95px}@media(max-width:520px){.pharm-search-row{display:grid;grid-template-columns:1fr}.pharm-search-row button{padding:12px}}
+
+
+/* Menú lateral renovado: identidad, búsqueda y navegación desplazable */
+.sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:18px 12px 14px;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+}
+.sidebar-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:5px 5px 18px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:13px;
+}
+.sidebar-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.sidebar-mark{
+  width:42px;height:42px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:50%;
+  color:var(--accent);background:var(--surface-2);font-size:21px;font-weight:700;
+}
+.sidebar-brand{font-size:16px;letter-spacing:-.025em;white-space:nowrap}
+.sidebar-brand span{color:var(--accent)}
+.sidebar-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
+.sidebar-theme-slot{flex:none}
+.sidebar-theme-slot .theme-toggle{
+  width:39px;height:39px;padding:0;display:grid;place-items:center;
+  border-radius:50%;font-size:18px;background:var(--surface-2);border:1px solid var(--line);
+}
+.sidebar-theme-slot .theme-toggle span{display:none}
+.sidebar-search{
+  height:43px;flex:none;display:flex;align-items:center;gap:9px;
+  margin:0 2px 15px;padding:0 12px;border:1px solid var(--line);
+  border-radius:13px;background:var(--surface-2);color:var(--muted);
+}
+.sidebar-search>span{font-size:21px;line-height:1}
+.sidebar-search input{
+  width:100%;min-width:0;border:0;outline:0;background:transparent;
+  color:var(--text);font:inherit;font-size:13px;
+}
+.sidebar-search input::placeholder{color:var(--muted)}
+.sidebar-nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sidebar-group{margin:0 0 8px}
+.sidebar-group[hidden],.sidebar-nav [hidden]{display:none!important}
+.sidebar .nav-label{
+  font-size:10px;letter-spacing:.13em;margin:17px 10px 7px;
+  color:var(--muted);font-weight:800;
+}
+.sidebar nav>a,.sidebar nav details>summary{
+  display:flex;align-items:center;min-height:39px;padding:9px 11px;
+  border-radius:10px;font-size:13px;line-height:1.35;color:var(--text);
+  transition:background .16s,color .16s;
+}
+.sidebar nav>a{font-weight:600}
+.sidebar nav>a:hover,.sidebar nav details>summary:hover,.sidebar-bottom>a:hover{
+  background:var(--surface-2);color:var(--text);
+}
+.sidebar nav details{margin:2px 0}
+.sidebar nav details>summary{font-weight:650;cursor:pointer}
+.sidebar nav details>summary:after{
+  content:"⌄";margin-left:auto;padding-left:8px;color:var(--muted);font-size:12px;
+}
+.sidebar nav details[open]>summary:after{content:"⌃"}
+.sidebar nav details>a{
+  display:block;padding:8px 9px 8px 31px;border-radius:8px;
+  color:var(--muted);font-size:12px;line-height:1.4;
+}
+.sidebar nav a.active-nav{
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface));
+  font-weight:750;
+}
+.sidebar nav details>a.active-nav{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.sidebar-bottom{
+  flex:none;border-top:1px solid var(--line);margin-top:7px;padding-top:9px;
+}
+.sidebar-bottom>a{padding:8px 10px;font-size:12px;border-radius:9px}
+.page{min-width:0}
+@media(max-width:700px){
+  .sidebar{padding-top:16px;padding-bottom:12px}
+  .sidebar-header{padding-bottom:14px}
+  .sidebar-nav{padding-bottom:14px}
+}
