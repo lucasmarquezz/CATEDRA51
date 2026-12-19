@@ -64,7 +64,6 @@
     {
       label: 'PEDIATRÍA',
       items: [
-        { type: 'link', text: '🧒 Temario de pediatría', path: 'pages/pediatria.html' },
         { title: '🫁 Respiratorio', links: [
           ['Bronquiolitis', 'pages/bronquiolitis.html'],
           ['Neumonía de la comunidad no complicada y supuración pleuropulmonar', 'pages/pediatria.html#neumonia-supuracion'],
@@ -91,7 +90,6 @@
           ['Hipocalcemia aguda', 'pages/pediatria.html#hipocalcemia'],
           ['Cetoacidosis diabética (CAD)', 'pages/pediatria.html#cad']
         ]},
-        { type: 'link', text: '💧 Deshidratación', path: 'pages/deshidratacion-pediatrica.html' },
         { type: 'link', text: '💊 Fármacos', path: 'pages/pediatria-farmacos.html' }
       ]
     },
