@@ -105,3 +105,53 @@
 .renal-source-note{font-size:9px;margin:8px 1px}
 @media(max-width:900px){.renal-overview-grid{grid-template-columns:1fr}.renal-treatment-list{grid-template-columns:1fr}.renal-treatment-step:nth-child(odd){border-right:0}.renal-treatment-step:last-child{grid-column:auto}}
 @media(max-width:560px){.renal-tab{flex:1 1 auto;text-align:center;font-size:12px;padding:9px 10px}.renal-section-heading{display:block}.renal-section-heading>p{text-align:left;margin-top:3px}.renal-facts,.renal-study-grid{grid-template-columns:1fr 1fr}.renal-treatment-step{padding:10px}.renal-alert{padding:10px 11px}}
+
+
+/* Adaptación visual inspirada en el lenguaje de componentes de El Libro de Guardia */
+.renal-page{--renal-bg:#181c24;--renal-bg2:#1e232e;--renal-bg3:#252c3a;--renal-surface:#2c364a;--renal-border:#2b3343;--renal-border2:#3e4961;--renal-text:#e8edf6;--renal-text2:#a3b1c9;--renal-text3:#8694ad;--renal-blue:#5aabff;--renal-red:#ff766f;--renal-amber:#ffbe45;--renal-green:#4dd97a;max-width:1120px;color:var(--renal-text)}
+.renal-page .renal-tabs{display:flex;gap:6px;margin:14px 0 16px;flex-wrap:wrap}
+.renal-page .renal-tab,.renal-page .tab{border:1px solid rgba(148,166,196,.18);background:rgba(255,255,255,.04);color:var(--renal-text2);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer}
+.renal-page .renal-tab.active{background:var(--renal-text);border-color:var(--renal-text);color:var(--renal-bg);font-weight:650}
+.renal-page .renal-panel{display:none}.renal-page .renal-panel.active{display:block}
+.renal-page .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.renal-page .tab.on{background:var(--renal-text);border-color:var(--renal-text);color:var(--renal-bg);font-weight:650}
+.renal-page .renal-subpanel{display:none}.renal-page .renal-subpanel.on{display:block}
+.renal-page .renal-subpanel[hidden],.renal-page .renal-panel[hidden]{display:none!important}
+.renal-page .cl{display:flex;gap:12px;padding:12px 14px;border:1px solid;border-radius:16px;margin:0 0 12px;font-size:13px;line-height:1.55}
+.renal-page .cl-ico{flex-shrink:0;font-size:16px}.renal-page .cl-body{flex:1;min-width:0;color:var(--renal-text)}
+.renal-page .cl-title{display:block;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.renal-page .cl-r{background:rgba(255,107,99,.12);border-color:rgba(255,107,99,.32)}.renal-page .cl-r .cl-title{color:#ff766f}
+.renal-page .cl-a{background:rgba(255,190,69,.1);border-color:rgba(255,190,69,.32)}.renal-page .cl-a .cl-title{color:#ffbe45}
+.renal-page .card{background:var(--renal-bg2);border:1px solid var(--renal-border);border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 12px 28px -18px rgba(0,0,0,.65)}
+.renal-page .card-header{padding:12px 14px;border-bottom:1px solid var(--renal-border);display:flex;align-items:center;gap:10px}
+.renal-page .card-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(90,171,255,.11);font-size:16px}
+.renal-page .ico-red{background:rgba(255,107,99,.12)}.renal-page .ico-blue{background:rgba(90,171,255,.11)}.renal-page .ico-gray{background:var(--renal-bg3)}
+.renal-page .card-header-text{flex:1;min-width:0}.renal-page .card-title{font-size:14px;font-weight:700;line-height:1.35}
+.renal-page .card-sub{font-size:11px;color:var(--renal-text3);margin-top:2px}
+.renal-page .card-body{padding:13px 15px}
+.renal-page .renal-lead{font-size:13px;color:var(--renal-text2);line-height:1.55;margin:0 0 9px}
+.renal-page .bullets{padding-left:19px;margin:0;color:var(--renal-text2);font-size:13px;line-height:1.6}
+.renal-page .bullets li{padding:2px 0}.renal-page .bullets strong{color:var(--renal-text)}
+.renal-page .sec-hd{display:flex;align-items:center;gap:10px;margin:13px 0 8px}
+.renal-page .sec-hd-lbl{font-size:10px;font-weight:750;color:var(--renal-text3);letter-spacing:.08em;text-transform:uppercase}
+.renal-page .sec-hd-line{height:1px;flex:1;background:var(--renal-border)}
+.renal-page .renal-inline{font-size:13px;color:var(--renal-text2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.renal-page .tag{display:inline-flex;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:750;white-space:nowrap}
+.renal-page .t-g{background:rgba(77,217,122,.1);color:#4dd97a}.renal-page .t-a{background:rgba(255,190,69,.1);color:#ffbe45}.renal-page .t-r{background:rgba(255,107,99,.12);color:#ff766f}
+.renal-page .tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--renal-border);background:var(--renal-bg2);margin:0 0 9px}
+.renal-page .tbl{width:100%;border-collapse:collapse;font-size:12px;line-height:1.4}
+.renal-page .tbl th{text-align:left;padding:8px 10px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--renal-text3);background:var(--renal-bg3);border-bottom:1px solid var(--renal-border)}
+.renal-page .tbl td{padding:8px 10px;border-bottom:1px solid var(--renal-border);color:var(--renal-text2);vertical-align:top}
+.renal-page .tbl tr:last-child td{border-bottom:0}.renal-page .tbl-name{font-weight:700;color:var(--renal-text);font-size:11.5px}
+.renal-page .tbl-dose{font-weight:700;color:var(--renal-blue);font-family:ui-monospace,monospace}
+.renal-page .algo{display:flex;flex-direction:column}
+.renal-page .step{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--renal-border);align-items:flex-start}
+.renal-page .step:first-child{padding-top:0}.renal-page .step:last-child{border:0;padding-bottom:0}
+.renal-page .step-n{min-width:27px;height:27px;border-radius:999px;border:1px solid var(--renal-border2);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;color:var(--renal-text2);font:700 11px ui-monospace,monospace;flex-shrink:0}
+.renal-page .step-c{flex:1;min-width:0}.renal-page .step-title{font-size:13px;font-weight:750;color:var(--renal-text);margin:3px 0 4px}
+.renal-page .step-body{font-size:12px;color:var(--renal-text2);line-height:1.6}
+.renal-page .step-body strong{color:var(--renal-text)}
+.renal-page .drug{display:inline-flex;border:1px solid rgba(90,171,255,.3);background:rgba(90,171,255,.11);color:#9fcbff;border-radius:999px;padding:0 7px;font:600 10.5px/1.6 ui-monospace,monospace;white-space:nowrap}
+.renal-page .dose{font:700 11px/1.5 ui-monospace,monospace;color:var(--renal-amber)}
+.renal-page .renal-source-note{font-size:10px;color:var(--renal-text3);margin:9px 1px}
+@media(max-width:700px){.renal-page .renal-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.renal-page .renal-tabs::-webkit-scrollbar{display:none}.renal-page .renal-tab{white-space:nowrap;flex-shrink:0}.renal-page .tbl{font-size:11.5px}.renal-page .card-body{padding:11px}}
